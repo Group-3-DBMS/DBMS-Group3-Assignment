@@ -1,0 +1,96 @@
+digraph ERD {
+    rankdir=LR;
+    graph [fontname="Helvetica", bgcolor="white", pad=0.3];
+    node [shape=plaintext, fontname="Helvetica"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+
+    guests [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#eef4ff">
+      <TR><TD BGCOLOR="#3b5bdb" COLSPAN="2"><FONT COLOR="white"><B>guests</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">guest_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">first_name</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">last_name</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">email</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">phone</TD></TR>
+    </TABLE>>];
+
+    rooms [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#eefaf0">
+      <TR><TD BGCOLOR="#2f9e44" COLSPAN="2"><FONT COLOR="white"><B>rooms</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">room_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">room_number</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">room_type</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">price_per_night</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">capacity</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">status</TD></TR>
+    </TABLE>>];
+
+    staff [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#fff4e6">
+      <TR><TD BGCOLOR="#e8590c" COLSPAN="2"><FONT COLOR="white"><B>staff</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">staff_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">first_name</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">last_name</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">position</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">phone</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">hire_date</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">salary</TD></TR>
+    </TABLE>>];
+
+    services [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#fff0f6">
+      <TR><TD BGCOLOR="#c2255c" COLSPAN="2"><FONT COLOR="white"><B>services</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">service_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">service_name</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">description</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">price</TD></TR>
+    </TABLE>>];
+
+    reservations [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f3f0ff">
+      <TR><TD BGCOLOR="#5f3dc4" COLSPAN="2"><FONT COLOR="white"><B>reservations</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">reservation_id</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">guest_id</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">booked_by_staff_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">check_in_date</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">check_out_date</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">status</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">total_amount</TD></TR>
+    </TABLE>>];
+
+    reservation_rooms [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#e6fcf5">
+      <TR><TD BGCOLOR="#0c8599" COLSPAN="2"><FONT COLOR="white"><B>reservation_rooms</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">reservation_id</TD></TR>
+      <TR><TD ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">room_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">rate_at_booking</TD></TR>
+    </TABLE>>];
+
+    reservation_services [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#e6fcf5">
+      <TR><TD BGCOLOR="#0c8599" COLSPAN="2"><FONT COLOR="white"><B>reservation_services</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">reservation_id</TD></TR>
+      <TR><TD ALIGN="LEFT">PK,FK</TD><TD ALIGN="LEFT">service_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">quantity</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">service_date</TD></TR>
+    </TABLE>>];
+
+    payments [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#fff9db">
+      <TR><TD BGCOLOR="#f08c00" COLSPAN="2"><FONT COLOR="white"><B>payments</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">payment_id</TD></TR>
+      <TR><TD ALIGN="LEFT">FK</TD><TD ALIGN="LEFT">reservation_id</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">amount</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">payment_method</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">payment_date</TD></TR>
+      <TR><TD ALIGN="LEFT"></TD><TD ALIGN="LEFT">payment_status</TD></TR>
+    </TABLE>>];
+
+    guests -> reservations [label="1 to many"];
+    staff -> reservations [label="1 to many"];
+    reservations -> reservation_rooms [label="1 to many"];
+    rooms -> reservation_rooms [label="1 to many"];
+    reservations -> reservation_services [label="1 to many"];
+    services -> reservation_services [label="1 to many"];
+    reservations -> payments [label="1 to many"];
+}
